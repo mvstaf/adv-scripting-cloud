@@ -1,0 +1,17 @@
+@'
+1. Which Python library do you need to install to deploy an Application Service in Azure?
+   azure-mgmt-web (pip install azure-mgmt-web) - client class: WebSiteManagementClient
+
+2. Which function in this module do you need to use to create a new application?
+   WebSiteManagementClient.web_apps.begin_create_or_update()
+   (An App Service plan must exist first: app_service_plans.begin_create_or_update())
+
+3. Which Python library do you need to install to create a Key Vault Key in Azure?
+   azure-keyvault-keys (pip install azure-keyvault-keys) - KeyClient.create_key()
+
+4. What function do you use to retrieve a Secret from the Key Vault?
+   SecretClient.get_secret("secret-name") from azure-keyvault-secrets; the value is in .value
+'@ | Set-Content -Path step3-api-ref.txt -Encoding ascii
+
+Set-Content -Path .gitignore -Value ".venv/" -Encoding ascii
+Get-ChildItem
